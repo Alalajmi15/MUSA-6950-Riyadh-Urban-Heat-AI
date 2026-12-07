@@ -276,17 +276,28 @@ footer a { color: #E2C987; }
   </div>
 
   <h3>Spatial Cross-Validation</h3>
-  <div class="table-wrap">
-    <table>
-      <thead><tr><th>Model</th><th>Mean R²</th><th>RMSE (°C)</th><th>MAE (°C)</th></tr></thead>
-      <tbody>
-        <tr><td>Tuned RF</td><td>0.3126</td><td>1.4867</td><td>1.1203</td></tr>
-        <tr><td>RF + NDWI</td><td>0.3968</td><td>1.3916</td><td>1.0555</td></tr>
-        <tr><td>RF + NDWI + NDBI</td><td>0.4112</td><td>1.3665</td><td>0.9925</td></tr>
-        <tr><td>XGBoost</td><td>0.4214</td><td>1.3561</td><td>0.9885</td></tr>
-      </tbody>
-    </table>
-  </div>
+  
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Model</th>
+        <th>Mean R²</th>
+        <th>RMSE (°C)</th>
+        <th>MAE (°C)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Original Linear Regression</td><td>0.2403</td><td>1.5627</td><td>1.2098</td></tr>
+      <tr><td>Original RF</td><td>0.2915</td><td>1.5092</td><td>1.1368</td></tr>
+      <tr><td>Tuned RF</td><td>0.3126</td><td>1.4867</td><td>1.1203</td></tr>
+      <tr><td>RF + NDWI</td><td>0.3968</td><td>1.3916</td><td>1.0555</td></tr>
+      <tr><td>RF + NDWI + NDBI</td><td>0.4112</td><td>1.3665</td><td>0.9925</td></tr>
+      <tr><td>XGBoost</td><td>0.4214</td><td>1.3561</td><td>0.9885</td></tr>
+    </tbody>
+  </table>
+</div>
+
 
   <div class="note">
     Adding NDWI and NDBI improved Random Forest performance.
