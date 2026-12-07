@@ -73,7 +73,9 @@ The tuned Random Forest parameters were:
 - 5 × 5 km spatial blocks
 - R², RMSE, and MAE metrics
 
-Spatial cross-validation was performed on the training dataset.
+The original notebook initially calculated spatial cross-validation using the full dataset. A separate consistency-check notebook re-evaluated the original Linear Regression and Random Forest models using training data only, following the same spatial grouping approach used in the improvements notebook.
+
+The spatial cross-validation results reported below use the training-only evaluation approach.
 
 ## Model Performance
 
@@ -89,8 +91,12 @@ Spatial cross-validation was performed on the training dataset.
 
 ### Spatial Cross-Validation Results
 
+Five-fold GroupKFold with 5 km spatial blocks, evaluated on training data only.
+
 | Model | Mean R² | Mean RMSE (°C) | Mean MAE (°C) |
 |---|---:|---:|---:|
+| Original Linear Regression | 0.2403 | 1.5627 | 1.2098 |
+| Original Random Forest | 0.2915 | 1.5092 | 1.1368 |
 | Tuned Random Forest | 0.3126 | 1.4867 | 1.1203 |
 | Random Forest + NDWI | 0.3968 | 1.3916 | 1.0555 |
 | Random Forest + NDWI + NDBI | 0.4112 | 1.3665 | 0.9925 |
@@ -133,6 +139,7 @@ The findings are exploratory and do not directly establish where specific greeni
 
 - `Riyadh_Urban_Heat_AI.ipynb` – Original analysis
 - `Riyadh_AI_Feedback_Improvements.ipynb` – Improved models
+- `Riyadh_Spatial_CV_Consistency_Check.ipynb` – Training-only spatial cross-validation for original models
 - `data/` – Source and processed datasets
 - `outputs/` – Maps and figures
 - `outputs/final_documentation/` – Final report and figures
@@ -145,7 +152,7 @@ The website is built using HTML and CSS.
 
 Website source: `website/index.html`
 
-The public URL will be added after GitHub Pages deployment.
+Public website: https://alalajmi15.github.io/MUSA-6950-Riyadh-Urban-Heat-AI/
 
 ## Tools and Libraries
 
@@ -175,7 +182,9 @@ Future research could include additional urban-form variables, multi-season imag
 
 The project uses the `riyadh_ai` Conda environment.
 
-The original analysis and improvement notebooks should be executed in their documented order. Source Landsat imagery and processed datasets are needed to reproduce the complete workflow.
+The original analysis and improvement notebooks should be executed in their documented order. The spatial cross-validation consistency-check notebook can then be run to reproduce the training-only evaluation of the original models.
+
+Source Landsat imagery and processed datasets are needed to reproduce the complete workflow.
 
 ## Academic Context
 
